@@ -89,7 +89,10 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        pauseGame();
-        moveTaskToBack(true);
+        // Zurück-Taste wie in einer echten App: erst Menüs/Pause im Spiel, sonst App in den Hintergrund.
+        if (web == null) { moveTaskToBack(true); return; }
+        web.evaluateJavascript("(window.__back&&window.__back())===true", v -> {
+            if (!"true".equals(v)) moveTaskToBack(true);
+        });
     }
 }

@@ -93,6 +93,63 @@ h3{font:800 14px Nunito,sans-serif;color:var(--soft);margin:18px 0 8px;text-alig
 .top .item{padding:8px 12px}
 .rk{width:28px;font:900 18px Cinzel,serif;color:var(--gold);flex:none}
 .rw{font-size:12px;font-weight:800;color:var(--gold);white-space:nowrap}
+/* ---------- Handy-App-Layout ---------- */
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--navh:70px}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:not([disabled]):active{transform:scale(.97)}
+.ib{width:48px;height:48px}
+.ib svg{width:22px;height:22px}
+.ov{padding:0}
+.home,.page,.sheet{align-items:stretch;justify-items:stretch}
+#toast{top:calc(var(--st) + 74px);bottom:auto}
+.playing:has(#over:not([hidden])) .btns,.playing:has(#pause:not([hidden])) .btns{opacity:0;pointer-events:none}
+.home{display:flex;flex-direction:column;background:linear-gradient(rgba(8,16,11,.6),rgba(8,16,11,.05) 32%,rgba(8,16,11,.15) 55%,rgba(8,16,11,.94) 82%)}
+.htop{display:flex;justify-content:flex-end;gap:8px;padding:calc(var(--st) + 14px) 16px 0}
+.hmid{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 24px 8vh}
+.hmid .sub{max-width:340px;margin:14px auto 0;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hbot{padding:0 20px calc(var(--navh) + var(--sb) + 18px);display:flex;flex-direction:column;gap:14px}
+.chips{display:flex;gap:8px;justify-content:center}
+.tip{text-align:center;font-size:13px;color:#cfc3a8;font-weight:700}
+.go.wide,.sec.wide{width:100%}
+.go.wide{min-height:62px;font-size:22px}
+.sec.wide{min-height:54px;font-size:17px}
+.page{display:flex;flex-direction:column;background:linear-gradient(#183528,#0b1810 70%);overflow:hidden}
+.bar{display:flex;align-items:center;gap:12px;padding:calc(var(--st) + 16px) 20px 14px;background:rgba(8,18,12,.6);border-bottom:1px solid var(--line)}
+.bar h2{flex:1;text-align:start;font-size:28px}
+.bar .mult.big{font-size:15px;padding:4px 12px}
+.scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px 16px calc(var(--navh) + var(--sb) + 24px)}
+.scroll .card{max-width:560px;margin:0 auto;text-align:start}
+.scroll .sub{margin:0 0 14px;text-align:start}
+.scroll h3{margin:22px 4px 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#bfb39a}
+.scroll .card>h3:first-child{margin-top:4px}
+.item{min-height:64px;border-radius:18px;padding:12px 14px}
+.item b{font-size:16px}
+.buy{min-height:48px}
+.sk{padding:12px 8px;border-radius:20px}
+.sk .buy{width:100%}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;gap:2px;padding:6px 8px calc(var(--sb) + 8px);background:rgba(9,19,13,.97);border-top:1px solid rgba(255,214,140,.18)}
+#nav[hidden]{display:none}
+#nav button{flex:1;min-height:58px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:800;color:#9d927b;padding:0;cursor:pointer}
+#nav .ni{display:grid;place-items:center;width:58px;height:32px;border-radius:999px;transition:background .2s}
+#nav svg{width:24px;height:24px}
+#nav button.on{color:var(--gold)}
+#nav button.on .ni{background:rgba(255,210,122,.18)}
+.tg{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:0 16px;border-radius:18px;border:1px solid var(--line);background:var(--panel);font-weight:800;font-size:17px;text-align:start;cursor:pointer}
+.tg i{flex:none;width:52px;height:32px;border-radius:999px;background:rgba(255,255,255,.18);position:relative;transition:background .2s}
+.tg i::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .2s}
+.tg.on i{background:#4fa75c}
+.tg.on i::after{transform:translateX(20px)}
+.tg[disabled]{opacity:.45}
+.tg:active{transform:none!important}
+.sheet{display:flex;flex-direction:column;justify-content:flex-end;background:rgba(5,10,7,.55)}
+.sheet .card{max-width:none;width:100%;background:linear-gradient(#1b3a2b,#11241a);border-radius:28px 28px 0 0;border-top:1px solid var(--line);padding:12px 20px calc(var(--sb) + 22px);animation:sheetUp .28s cubic-bezier(.2,.9,.3,1);max-height:92vh;overflow-y:auto}
+.sheet .card::before{content:"";display:block;width:42px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 16px}
+.sheet .list{text-align:start}
+@keyframes sheetUp{from{transform:translateY(100%)}}
+.stack{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo .sec{min-height:54px;font-size:17px}
+#over .card{padding-top:12px}
 </style></head><body>
 <canvas id="c" aria-label="Spielfeld"></canvas>
 
@@ -111,63 +168,97 @@ h3{font:800 14px Nunito,sans-serif;color:var(--soft);margin:18px 0 8px;text-alig
 <div id="toast"></div>
 <div id="hint"></div>
 
-<div class="ov" id="menu"><div class="card">
-  <h1>Tempel&shy;flucht</h1>
-  <p class="sub">Du hast das Gold der Wächter gestohlen. Lauf, spring, rutsch und biege ab – sie sind direkt hinter dir.</p>
-  <div class="bank"><span class="pill coin" id="bank1">0</span><span class="pill" id="best1">Rekord 0</span><span class="pill gem" id="gem1">0</span><span class="pill" id="mult1">x1</span></div>
-  <div><button class="go" id="play">Loslaufen</button></div>
-  <div class="row"><button class="sec" id="toShop">Shop</button><button class="sec" id="toMiss">Missionen</button><button class="sec" id="toAch">Erfolge</button></div>
-  <div class="row"><button class="sec" id="tSound">Ton: an</button><button class="sec" id="tMusic">Musik: an</button><button class="sec" id="tVib">Vibration: an</button></div>
-  <p class="kbd">Tastatur: Pfeiltasten oder WASD · Leertaste springt · P pausiert</p>
-</div></div>
+<div class="ov home" id="menu">
+  <div class="htop"><span class="pill coin" id="bank1">0</span><span class="pill gem" id="gem1">0</span></div>
+  <div class="hmid">
+    <h1>Tempel&shy;flucht</h1>
+    <p class="sub">Du hast das Gold der Wächter gestohlen. Lauf, spring, rutsch und biege ab – sie sind direkt hinter dir.</p>
+  </div>
+  <div class="hbot">
+    <div class="chips"><span class="pill" id="best1">Rekord 0</span><span class="pill" id="mult1">x1</span></div>
+    <button class="go wide" id="play">Loslaufen</button>
+    <p class="tip">Wischen: ← → Spur · ↑ Springen · ↓ Rutschen</p>
+  </div>
+</div>
 
-<div class="ov" id="shop" hidden><div class="card">
-  <h2>Shop</h2>
-  <div class="bank"><span class="pill coin" id="bank2">0</span></div>
-  <h3>Power-ups verbessern</h3>
-  <div class="list" id="upl"></div>
-  <h3>Figuren</h3>
-  <div class="skins" id="skl"></div>
-  <div class="row"><button class="go" id="shopBack">Zurück</button></div>
-</div></div>
+<div class="ov page" id="shop" hidden>
+  <div class="bar"><h2>Shop</h2><span class="pill coin" id="bank2">0</span></div>
+  <div class="scroll"><div class="card">
+    <h3>Power-ups verbessern</h3>
+    <div class="list" id="upl"></div>
+    <h3>Figuren</h3>
+    <div class="skins" id="skl"></div>
+  </div></div>
+</div>
 
-<div class="ov" id="miss" hidden><div class="card">
-  <h2>Missionen</h2>
-  <p class="sub">Erfülle alle drei in beliebigen Läufen – dann steigt dein Punkte-Multiplikator.</p>
-  <div class="list" id="msl"></div>
-  <div class="mtag" id="mtag"></div>
-  <div class="row"><button class="go" id="missBack">Zurück</button></div>
-</div></div>
+<div class="ov page" id="miss" hidden>
+  <div class="bar"><h2>Missionen</h2><span class="mult big" id="mtag"></span></div>
+  <div class="scroll"><div class="card">
+    <p class="sub">Erfülle alle drei in beliebigen Läufen – dann steigt dein Punkte-Multiplikator.</p>
+    <div class="list" id="msl"></div>
+  </div></div>
+</div>
 
-<div class="ov" id="daily" hidden><div class="card">
+<div class="ov page" id="ach" hidden>
+  <div class="bar"><h2>Erfolge</h2><span class="pill" id="achsub"></span></div>
+  <div class="scroll"><div class="card">
+    <div class="list" id="achl"></div>
+    <h3>Deine besten Läufe</h3>
+    <div class="list top" id="topl"></div>
+    <h3>Statistik</h3>
+    <div class="stat" id="statl"></div>
+  </div></div>
+</div>
+
+<div class="ov page" id="opts" hidden>
+  <div class="bar"><h2>Optionen</h2></div>
+  <div class="scroll"><div class="card">
+    <div class="list">
+      <button class="tg" id="tSound"><span>Soundeffekte</span><i></i></button>
+      <button class="tg" id="tMusic"><span>Musik</span><i></i></button>
+      <button class="tg" id="tVib"><span>Vibration</span><i></i></button>
+    </div>
+    <h3>So wird gespielt</h3>
+    <div class="list">
+      <div class="item"><div class="tx"><b>Nach links / rechts wischen</b><small>Spur wechseln oder an Kreuzungen abbiegen</small></div></div>
+      <div class="item"><div class="tx"><b>Nach oben wischen</b><small>Über Baumstämme, Feuer und Abgründe springen</small></div></div>
+      <div class="item"><div class="tx"><b>Nach unten wischen</b><small>Unter hohen Balken durchrutschen</small></div></div>
+    </div>
+    <p class="kbd">Tastatur: Pfeiltasten oder WASD · Leertaste springt · P pausiert</p>
+  </div></div>
+</div>
+
+<nav id="nav">
+  <button data-go="menu" class="on"><span class="ni"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>Spielen</button>
+  <button data-go="shop"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>Shop</button>
+  <button data-go="miss"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span>Missionen</button>
+  <button data-go="ach"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8"/></svg></span>Erfolge</button>
+  <button data-go="opts"><span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span>Optionen</button>
+</nav>
+
+<div class="ov sheet" id="daily" hidden><div class="card">
   <h2>Tägliche Truhe</h2>
   <svg class="chest" viewBox="0 0 120 96" aria-hidden="true"><ellipse cx="60" cy="90" rx="50" ry="6" fill="rgba(0,0,0,.35)"/><rect x="14" y="40" width="92" height="48" rx="6" fill="#7b4b2a"/><rect x="14" y="40" width="92" height="10" fill="#5a3418"/><path d="M14 44 Q14 12 60 12 Q106 12 106 44 Z" fill="#9c6a35"/><rect x="10" y="38" width="100" height="8" rx="3" fill="#e8b64a"/><rect x="52" y="34" width="16" height="22" rx="3" fill="#ffd27a"/><circle cx="60" cy="47" r="3" fill="#5a3418"/><rect x="22" y="12" width="8" height="76" fill="#e8b64a" opacity=".85"/><rect x="90" y="12" width="8" height="76" fill="#e8b64a" opacity=".85"/></svg>
   <p class="sub" id="dsub">Hol dir jeden Tag deine Belohnung ab.</p>
   <div class="days" id="days"></div>
-  <button class="go" id="claim">Abholen</button>
-</div></div>
-
-<div class="ov" id="ach" hidden><div class="card">
-  <h2>Erfolge</h2>
-  <p class="sub" id="achsub"></p>
-  <div class="list" id="achl"></div>
-  <h3>Deine besten Läufe</h3>
-  <div class="list top" id="topl"></div>
-  <h3>Statistik</h3>
-  <div class="stat" id="statl"></div>
-  <div class="row"><button class="go" id="achBack">Zurück</button></div>
+  <button class="go wide" id="claim">Abholen</button>
 </div></div>
 
 <div id="cd" hidden></div>
 
-<div class="ov" id="pause" hidden><div class="card">
+<div class="ov sheet" id="pause" hidden><div class="card">
   <h2>Pause</h2><p class="sub">Die Wächter warten …</p>
-  <div><button class="go" id="resume">Weiter</button></div>
-  <div class="row"><button class="sec" id="pSound">Ton: an</button><button class="sec" id="pMusic">Musik: an</button></div>
-  <div class="row"><button class="sec" id="quit">Lauf beenden</button></div>
+  <div class="list">
+    <button class="tg" id="pSound"><span>Soundeffekte</span><i></i></button>
+    <button class="tg" id="pMusic"><span>Musik</span><i></i></button>
+  </div>
+  <div class="stack">
+    <button class="go wide" id="resume">Weiter</button>
+    <button class="sec wide" id="quit">Lauf beenden</button>
+  </div>
 </div></div>
 
-<div class="ov" id="over" hidden><div class="card">
+<div class="ov sheet" id="over" hidden><div class="card">
   <h2 id="otitle">Erwischt!</h2>
   <p class="sub" id="osub"></p>
   <div class="res">
@@ -177,9 +268,11 @@ h3{font:800 14px Nunito,sans-serif;color:var(--soft);margin:18px 0 8px;text-alig
     <div><b id="rx">x1</b>Multi</div>
   </div>
   <div class="best" id="best2"></div>
-  <div><button class="go alt" id="revive">Weiterlaufen</button></div>
-  <div class="row"><button class="go" id="again">Nochmal</button></div>
-  <div class="row"><button class="sec" id="toMenu">Menü</button><button class="sec" id="toShop2">Shop</button></div>
+  <div class="stack">
+    <button class="go alt wide" id="revive">Weiterlaufen</button>
+    <button class="go wide" id="again">Nochmal</button>
+    <div class="duo"><button class="sec" id="toMenu">Menü</button><button class="sec" id="toShop2">Shop</button></div>
+  </div>
 </div></div>
 
 <script>
@@ -308,9 +401,10 @@ function step(i,t){
 function buzz(ms){if(!S.vib)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 function refreshSoundUI(){
   $('wv').style.display=S.sound?'':'none';$('mx').style.display=S.sound?'none':'';
-  ['tSound','pSound'].forEach(i=>$(i).textContent='Ton: '+(S.sound?'an':'aus'));
-  ['tMusic','pMusic'].forEach(i=>{$(i).textContent='Musik: '+(S.music?'an':'aus');$(i).disabled=!S.sound});
-  $('tVib').textContent='Vibration: '+(S.vib?'an':'aus');
+  const tg=(i,on)=>{$(i).classList.toggle('on',on);$(i).setAttribute('aria-pressed',on)};
+  ['tSound','pSound'].forEach(i=>tg(i,S.sound));
+  ['tMusic','pMusic'].forEach(i=>{tg(i,S.music);$(i).disabled=!S.sound});
+  tg('tVib',S.vib);
 }
 function toggleSound(){S.sound=!S.sound;save();initAudio();try{ac&&ac.resume()}catch(e){}if(!S.sound)stopMusic();else if(state==='run')startMusic();refreshSoundUI()}
 function toggleMusic(){S.music=!S.music;save();if(!S.music)stopMusic();else if(state==='run'){initAudio();startMusic()}refreshSoundUI()}
@@ -380,7 +474,10 @@ addEventListener('keydown',e=>{
 });
 
 /* ---------- Ablauf ---------- */
-function show(id){['menu','shop','miss','pause','over','daily','ach'].forEach(o=>$(o).hidden=o!==id);document.body.classList.toggle('playing',!id||id==='pause'||id==='over')}
+const TABS=['menu','shop','miss','ach','opts'];let screen='menu';
+function show(id){screen=id;['menu','shop','miss','pause','over','daily','ach','opts'].forEach(o=>$(o).hidden=o!==id);document.body.classList.toggle('playing',!id||id==='pause'||id==='over');
+  $('nav').hidden=!TABS.includes(id);document.querySelectorAll('#nav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===id))}
+function go(id){if(id==='menu')renderMenu();if(id==='shop')renderShop();if(id==='miss')renderMiss();if(id==='ach')renderAch();if(id==='opts')refreshSoundUI();show(id);const sc=$(id).querySelector('.scroll');if(sc)sc.scrollTop=0}
 function start(){
   initAudio();try{ac&&ac.resume()}catch(e){}
   objs=[];coinsRun=0;banked=0;tRun=0;vBase=11;v=Math.max(v,9);startDist=dist;nextZ=dist+30;revives=0;
@@ -801,14 +898,14 @@ function renderShop(){
 }
 function renderMiss(){
   $('msl').innerHTML=S.ms.map(m=>`<div class="item"><span class="tick ${m.done?'on':''}">${m.done?'✓':''}</span><div class="tx"><b>${MT[m.k].t(m.n)}</b><small>${m.done?'Erledigt':'Offen'}</small></div></div>`).join('');
-  $('mtag').textContent='Aktueller Multiplikator: x'+S.mult;
+  $('mtag').textContent='Multi x'+S.mult;
 }
 $('upl').addEventListener('click',e=>{const b=e.target.closest('[data-up]');if(!b)return;const k=b.dataset.up,c=UCOST[S.up[k]];if(S.bank>=c&&S.up[k]<5){S.bank-=c;S.up[k]++;save();tone(660,1320,.2,'triangle',.08);renderShop()}});
 $('skl').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(!b)return;const i=+b.dataset.sk;if(!S.owned.includes(i)){if(S.bank<SK[i].c)return;S.bank-=SK[i].c;S.owned.push(i)}S.skin=i;save();tone(660,1320,.2,'triangle',.08);renderShop()});
 function toMenu(){if(state==='pause'||state==='count'){$('cd').hidden=true;state='run';die('quit')}state='menu';objs=[];junc=null;nextJ=dist+1e5;stumbleT=0;pl.fall=false;pl.y=0;pl.lane=0;camX=0;renderMenu();show('menu');if(dailyDue()){renderDaily();show('daily')}}
 $('play').onclick=start;$('again').onclick=start;$('resume').onclick=resume;$('revive').onclick=revive;
-$('toShop').onclick=()=>{renderShop();show('shop')};$('toShop2').onclick=()=>{toMenu();renderShop();show('shop')};
-$('toMiss').onclick=()=>{renderMiss();show('miss')};$('shopBack').onclick=()=>{renderMenu();show('menu')};$('missBack').onclick=()=>{renderMenu();show('menu')};
+$('toShop2').onclick=()=>{toMenu();go('shop')};
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&b.dataset.go!==screen)go(b.dataset.go)});
 function dailyDue(){return S.daily.last!==dayNo()}
 function renderDaily(){
   const d=dayNo(),cont=S.daily.last===d-1,next=cont?S.daily.streak+1:1,idx=(next-1)%7;
@@ -821,14 +918,24 @@ function claimDaily(){
   renderMenu();show('menu');toast('+'+r[0]+' Münzen'+(r[1]?' · +'+r[1]+' Edelstein'+(r[1]>1?'e':''):''));checkAch();renderMenu();
 }
 function renderAch(){
-  $('achsub').textContent=S.ach.length+' von '+ACH.length+' freigeschaltet';
+  $('achsub').textContent=S.ach.length+' / '+ACH.length;
   $('achl').innerHTML=ACH.map(a=>{const ok=S.ach.includes(a.id);return`<div class="item"><span class="tick ${ok?'on':''}">${ok?'✓':''}</span><div class="tx"><b>${a.n}</b><small>${a.d}</small></div><span class="rw">${a.rw[0]} ●${a.rw[1]?'<br>'+a.rw[1]+' ◆':''}</span></div>`}).join('');
   $('topl').innerHTML=S.top.length?S.top.map((t,i)=>`<div class="item"><span class="rk">${i+1}</span><div class="tx"><b>${t.s.toLocaleString('de-DE')} Punkte</b><small>${t.m} m · ${t.c} Münzen · ${t.d}</small></div></div>`).join(''):'<div class="item"><div class="tx"><small>Noch keine Läufe – los geht’s!</small></div></div>';
   const st=S.st,f=n=>Number(n).toLocaleString('de-DE');
   $('statl').innerHTML=[['Läufe',st.runs],['Meter gesamt',st.meters],['Münzen gesamt',st.coins],['Edelsteine gefunden',st.gems],['Sprünge',st.jumps],['Abzweigungen',st.turns],['Weitester Lauf',st.bestDist+' m'],['Rekord',S.best]].map(([a,b])=>`<div><b>${typeof b==='number'?f(b):b}</b>${a}</div>`).join('');
 }
 $('claim').onclick=claimDaily;
-$('toAch').onclick=()=>{renderAch();show('ach')};$('achBack').onclick=()=>{renderMenu();show('menu')};
+/* Handy: kurzes Feedback beim Tippen, Android-Zurück-Taste */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)buzz(8)},true);
+document.addEventListener('contextmenu',e=>e.preventDefault());
+window.__back=()=>{
+  if(state==='run'){pause();return true}
+  if(state==='pause'){resume();return true}
+  if(state==='count')return true;
+  if(!$('over').hidden){toMenu();return true}
+  if(!$('daily').hidden){claimDaily();return true}
+  if(screen!=='menu'){go('menu');return true}
+  return false};
 $('tVib').onclick=()=>{S.vib=!S.vib;save();refreshSoundUI();buzz(40)};
 $('toMenu').onclick=toMenu;$('quit').onclick=()=>{state='run';die('quit')};
 $('pz').onclick=()=>state==='run'?pause():state==='pause'&&resume();
