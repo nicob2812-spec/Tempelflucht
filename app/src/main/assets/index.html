@@ -1233,6 +1233,34 @@ function arrows(){
     ['L','R'].forEach(d=>{if(!junc[d])return;const sg=d==='L'?-1:1,cx=sg*.7;
       poly([P(cx+sg*.55,0,z),P(cx-sg*.25,0,z+.55),P(cx-sg*.05,0,z),P(cx-sg*.25,0,z-.55)],'rgba(255,214,120,.85)')})}
 }
+function bridgeAt(w){const m=w%520;return w>200&&m>=300&&m<334}
+function bridgeSeg(k,z0,z1,w0){
+  const ab=rgb(mix(C.g1,[0,0,0],.7)),ab2=rgb(mix(C.hz,[0,0,0],.45));
+  poly([P(-PH-40,0,z0),P(PH+40,0,z0),P(PH+40,0,z1),P(-PH-40,0,z1)],ab);
+  if(!bridgeAt(w0+SL)){const zb=z1;poly([P(-PH-40,0,zb),P(PH+40,0,zb),P(PH+40,-6,zb),P(-PH-40,-6,zb)],ab2)}
+  const sag=Math.sin(((w0%520)-300)/34*Math.PI)*.18,y=-sag;
+  for(let i=0;i<3;i++){const za=z0+(z1-z0)*i/3,zb=za+(z1-z0)/3*.82;if(zb<-2.6)continue;const c=(k*3+i)%2?'#7a5530':'#8c6238';
+    const a=P(-PH-.05,y,za),b=P(PH+.05,y,za),cc=P(PH+.05,y,zb),d=P(-PH-.05,y,zb);poly([a,b,cc,d],c);
+    const t=P(-PH-.05,y-.08,za),u=P(PH+.05,y-.08,za);poly([a,b,u,t],'#4a3018');
+    if(za<26){ctx.strokeStyle='rgba(40,24,10,.45)';ctx.lineWidth=Math.max(.5,a[2]*.015);const q=P(-PH+.6+rnd(k+i)*2,y,za+.05),q2=P(-PH+1.4+rnd(k+i)*2,y,zb-.05);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(q2[0],q2[1]);ctx.stroke()}}
+  ctx.strokeStyle='#6b4a2a';for(const sx of[-1,1]){const x=sx*(PH+.15),a=P(x,1.1+y,z0),b=P(x,1.1+y,z1),g=P(x,y,z0);ctx.lineWidth=Math.max(1,a[2]*.05);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+    ctx.lineWidth=Math.max(.6,a[2]*.025);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(g[0],g[1]);ctx.stroke()}
+}
+function gate(z,k){
+  const pc=PCOL[deco],X=PH+.75;
+  for(const sd of[-1,1]){const x=sd*X;box(x-.6,x+.6,0,.45,z-.1,1.3,pc[0],pc[1],pc[2]);const f=box(x-.48,x+.48,.45,4.3,z,1.1,pc[0],pc[1],pc[2]),s=f[0][2];
+    const g=ctx.createLinearGradient(f[0][0],0,f[1][0],0);g.addColorStop(0,sd<0?'rgba(0,0,0,.25)':'rgba(255,240,210,.12)');g.addColorStop(1,sd<0?'rgba(255,240,210,.12)':'rgba(0,0,0,.25)');ctx.fillStyle=g;ctx.fillRect(f[0][0],f[3][1],f[1][0]-f[0][0],f[0][1]-f[3][1]);
+    ctx.strokeStyle='rgba(30,20,10,.55)';ctx.lineWidth=Math.max(1,s*.03);for(let i=1;i<6;i++){const yy=P(x,.45+i*.65,z)[1];ctx.beginPath();ctx.moveTo(f[0][0],yy);ctx.lineTo(f[1][0],yy);ctx.stroke()}
+    const gl=P(x,2.4,z);ctx.fillStyle='rgba(30,20,10,.6)';ctx.beginPath();ctx.arc(gl[0],gl[1],.25*s,0,7);ctx.fill();const fl=.7+.3*Math.sin(tAll*3+sd);ctx.fillStyle=`rgba(255,${130+50*fl|0},60,.95)`;ctx.beginPath();ctx.arc(gl[0],gl[1],.09*s,0,7);ctx.fill();glows.push([gl[0],gl[1],.7*s,[255,120,40],.55*fl]);
+    const tt=P(x-sd*.6,3.3,z-.05);torch(tt[0],tt[1],tt[2]);
+    if(deco==='jungle'||deco==='mist'){ctx.strokeStyle='#3f7a3a';ctx.lineWidth=Math.max(1,s*.07);ctx.beginPath();ctx.moveTo(f[3][0]+s*.15,f[3][1]);ctx.quadraticCurveTo(f[0][0]+s*.6,(f[3][1]+f[0][1])/2,f[0][0]+s*.3,f[0][1]-s*.6);ctx.stroke()}}
+  const x0=-X-.7,x1=X+.7,y0=4.3,y1=5.3;poly([P(x0,y0,z),P(x1,y0,z),P(x1,y0,z+1.1),P(x0,y0,z+1.1)],pc[2]);
+  const f=box(x0,x1,y0,y1,z-.05,1.2,pc[0],pc[1],pc[2]),s=f[0][2];box(x0-.15,x1+.15,y1,y1+.25,z-.1,1.3,pc[0],pc[1],pc[2]);
+  {const g=ctx.createLinearGradient(0,f[3][1],0,f[0][1]);g.addColorStop(0,'rgba(255,240,210,.15)');g.addColorStop(1,'rgba(0,0,0,.3)');ctx.fillStyle=g;ctx.fillRect(f[0][0],f[3][1],f[1][0]-f[0][0],f[0][1]-f[3][1])}
+  const cy=(f[0][1]+f[3][1])/2,cx=(f[0][0]+f[1][0])/2;ctx.fillStyle='rgba(30,20,10,.6)';
+  for(let i=-3;i<=3;i++){if(!i)continue;const gx=cx+i*.75*s;ctx.fillRect(gx-.18*s,cy-.22*s,.36*s,.07*s);ctx.fillRect(gx-.04*s,cy-.22*s,.08*s,.44*s);if(i%2)ctx.fillRect(gx-.18*s,cy+.15*s,.36*s,.07*s)}
+  ctx.beginPath();ctx.arc(cx,cy,.38*s,0,7);ctx.fill();const fl=.7+.3*Math.sin(tAll*2.5);ctx.fillStyle=`rgba(255,${180+50*fl|0},80,1)`;ctx.beginPath();ctx.moveTo(cx,cy-.25*s);ctx.lineTo(cx+.2*s,cy);ctx.lineTo(cx,cy+.25*s);ctx.lineTo(cx-.2*s,cy);ctx.fill();glows.push([cx,cy,1*s,[255,170,60],.6*fl]);
+}
 function drawPath(){
   const k0=Math.floor((dist-2.6)/SL),k1=Math.floor((dist+FAR)/SL),jw=junc?junc.J:1e9;
   const gaps=objs.filter(o=>o.t==='gap');
@@ -1248,6 +1276,7 @@ function drawPath(){
         ctx.fillStyle='rgba(0,0,0,.35)';const a=P(-PH-.45,-.6,zb),b=P(PH+.45,-3,zb);ctx.fillRect(a[0],a[1],b[0]-a[0],b[1]-a[1])}
       continue}
     let z0=w0-dist,z1=z0+SL;if(z0<-2.6)z0=-2.6;if(w0+SL>jw)z1=jw-dist;
+    if(bridgeAt(w0)){bridgeSeg(k,z0,z1,w0);continue}
     const a=P(-PH,0,z0),b=P(PH,0,z0),c=P(PH,0,z1),d=P(-PH,0,z1),e=rgb(k&1?C.e0:C.e1);
     poly([P(-PH-.45,0,z0),a,d,P(-PH-.45,0,z1)],e);poly([b,P(PH+.45,0,z0),P(PH+.45,0,z1),c],e);
     poly([a,b,c,d],rgb(mix(k&1?C.p0:C.p1,[255,255,255],(rnd(k*3.3)-.5)*.08)));
@@ -1321,9 +1350,10 @@ function draw(){
   drawPath();
   const ha=junc?clamp((junc.J-dist-12)/40,0,1)*.95:.95;const hz=ctx.createLinearGradient(0,HZ-4,0,HZ+(H-HZ)*.28);hz.addColorStop(0,rgb(C.hz,ha));hz.addColorStop(1,rgb(C.hz,0));ctx.fillStyle=hz;ctx.fillRect(-W,HZ-4,W*3,(H-HZ)*.28+4);
   const ents=[],lim=junc?junc.J-dist-2:FAR;
-  for(let k=Math.ceil((dist-2)/6);k<=Math.floor((dist+FAR)/6);k++){const z=k*6-dist;if(z<lim)ents.push([z,()=>{pillar(-1,z,k);pillar(1,z,k+.5)}])}
-  for(let k=Math.ceil((dist-2)/3);k<=Math.floor((dist+FAR)/3);k++){const z=k*3-dist+.4;if(z<lim)ents.push([z,()=>{bush(-1,z,k);bush(1,z,k+3)}])}
-  for(let k=Math.ceil((dist-2)/9);k<=Math.floor((dist+FAR)/9);k++){const z=k*9-dist+4;if(z<lim)ents.push([z,()=>{tree(-1,z,k);tree(1,z,k+7)}])}
+  for(let k=Math.ceil((dist-2)/6);k<=Math.floor((dist+FAR)/6);k++){const z=k*6-dist;if(z<lim&&!bridgeAt(z+dist)&&!bridgeAt(z+dist+.8)&&Math.abs((z+dist)%260-130.5)>3)ents.push([z,()=>{pillar(-1,z,k);pillar(1,z,k+.5)}])}
+  for(let k=Math.ceil((dist-133)/260);k<=Math.floor((dist+FAR-130)/260);k++){const w=k*260+130,z=w-dist;if(k>0&&z<lim&&!bridgeAt(w)&&!bridgeAt(w+2))ents.push([z,()=>gate(z,k)])}
+  for(let k=Math.ceil((dist-2)/3);k<=Math.floor((dist+FAR)/3);k++){const z=k*3-dist+.4;if(z<lim&&!bridgeAt(z+dist))ents.push([z,()=>{bush(-1,z,k);bush(1,z,k+3)}])}
+  for(let k=Math.ceil((dist-2)/9);k<=Math.floor((dist+FAR)/9);k++){const z=k*9-dist+4;if(z<lim&&!bridgeAt(z+dist))ents.push([z,()=>{tree(-1,z,k);tree(1,z,k+7)}])}
   if(recD>100){const rz=startDist+recD-dist;if(state!=='menu'&&rz>.5&&rz<FAR)ents.push([rz,()=>recBanner(rz)])}
   for(const ob of objs){if(ob.t==='gap'||ob.dead)continue;const z=ob.wz-dist;if(z<FAR)ents.push([z,()=>ob.t==='coin'?coin(ob,z):ob.t==='pow'?powOrb(ob,z):ob.t==='gem'?gem(ob,z):ob.t==='relic'?relic(ob,z):ob.t==='chest'?chestW(ob,z):ob.t==='drop'?dropW(ob,z):ob.t==='crag'?cragW(ob,z):ob.t==='axe'?drawAxe(ob,z):ob.t==='spikes'?drawSpikes(ob,z):ob.t==='snake'?snake(ob,z):ob.t==='bat'?bat(ob,z):ob.t==='boulder'?boulder(ob,z):obstacle(ob,z)])}
   ents.push([.001,drawPlayer]);
