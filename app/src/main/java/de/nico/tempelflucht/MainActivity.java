@@ -69,7 +69,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
-        pauseGame();
+        if (web != null) web.evaluateJavascript("window.__bg&&__bg(true)", null);
         if (web != null) web.onPause();
         super.onPause();
     }
@@ -77,7 +77,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (web != null) web.onResume();
+        if (web != null) { web.onResume(); web.evaluateJavascript("window.__bg&&__bg(false)", null); }
         hideBars();
     }
 
