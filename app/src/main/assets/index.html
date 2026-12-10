@@ -696,7 +696,7 @@ function die(r){
   state='dead';reason=r;deadT=0;shake=.5;flash=1;buzz([60,40,140]);tone(170,40,.6,'sawtooth',.2);stopMusic();hint('');
   if(r==='fall'){pl.fall=true;pl.vy=0;nz(.8,.15,600,0,0,'lowpass')}
   if(r==='caught')chaseVis=Math.max(chaseVis,.6);
-  S.bank+=coinsRun-banked;banked=coinsRun;ghostSave();
+  S.bank+=coinsRun-banked;banked=coinsRun;const gPrev=ghost?ghost.m:0,gNow=dist-startDist;ghostSave();
   const s=score(),rec=s>S.best;if(rec)S.best=s;
   S.runs++;if(meters()>250)S.tut=false;
   if(r!=='quit'||meters()>0){const st=S.st;st.runs++;st.meters+=meters();st.coins+=coinsRun;st.jumps+=R.jumps;st.slides+=R.slides;
@@ -710,7 +710,7 @@ function die(r){
   $('otitle').textContent=RS[r][0];$('osub').textContent=RS[r][1];
   countUp('rs',s);countUp('rm',meters());countUp('rc',coinsRun);$('rx').textContent='x'+S.mult;
   $('chO').hidden=!R.chests.length;$('chO').textContent=R.chests.length?'+'+R.chests.length+' Truhe'+(R.chests.length>1?'n':'')+' gefunden – im Menü öffnen!':'';
-  $('best2').textContent=rec?'Neuer Rekord!':'Rekord: '+S.best+' · Münzen gesamt: '+S.bank;
+  $('best2').textContent=(rec?'Neuer Rekord!':'Rekord: '+S.best+' · Münzen gesamt: '+S.bank)+(gPrev>0?(gNow>gPrev?' · Rekord-Geist geschlagen!':' · Noch '+Math.ceil(gPrev-gNow)+' m bis zum Geist'):'');
   const c=reviveCost();$('revive').textContent='Weiterlaufen · '+(c.g?c.g+' Edelstein'+(c.g>1?'e':''):c.c+' Münzen');$('revive').disabled=c.c>S.bank||r==='quit';$('revive').hidden=r==='quit';
   setTimeout(()=>{if(state==='dead'){show('over');$('again').focus()}},r==='quit'?0:1100);
 }
