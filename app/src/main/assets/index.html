@@ -916,6 +916,20 @@ function figure(c,u,ph,sk,o){
   else if(sk.hat==='hood'){c.fillStyle=sk.h1;c.beginPath();c.arc(0,-1.62*u,.21*u,Math.PI*.85,Math.PI*2.15);c.lineTo(.18*u,-1.4*u);c.lineTo(-.18*u,-1.4*u);c.fill();c.fillStyle=sk.h3;c.globalAlpha*=.8;rr(c,-.28*u,-1.2*u,.56*u,.04*u,0,sk.h3);c.globalAlpha/= .8}
   c.restore();
 }
+let figC=null,sunXc=0;
+function figLit(u,sk,o){
+  if(S.gfx==='low'){figure(ctx,u,phase,sk,o);return}
+  const d=cv.width/W,w=u*2.4,h=u*2.6,by=h-u*.2;if(!figC)figC=document.createElement('canvas');
+  const cw=Math.ceil(w*d),ch=Math.ceil(h*d);if(figC.width<cw||figC.height<ch){figC.width=cw+8;figC.height=ch+8}
+  const x=figC.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,figC.width,figC.height);x.setTransform(d,0,0,d,0,0);x.translate(w/2,by);
+  figure(x,u,phase,sk,o);
+  x.setTransform(d,0,0,d,0,0);x.globalCompositeOperation='source-atop';
+  const n=C.night,lc=deco==='lava'?[255,140,60]:n>.5?[150,170,255]:[255,225,170],sx=clamp((sunXc-BCX)/W,-.6,.6);
+  const g=x.createLinearGradient(w*(.5+sx*.9),0,w*(.5-sx*.9),h*.7);g.addColorStop(0,rgb(lc,deco==='lava'?.3:.32*(1-n*.4)));g.addColorStop(.45,rgb(lc,0));g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
+  const g2=x.createLinearGradient(0,h*.45,0,h);g2.addColorStop(0,'rgba(0,0,0,0)');g2.addColorStop(1,'rgba(10,5,0,.22)');x.fillStyle=g2;x.fillRect(0,0,w,h);
+  if(tunnelAt(dist)){x.fillStyle='rgba(10,6,2,.3)';x.fillRect(0,0,w,h)}
+  ctx.drawImage(figC,0,0,cw,ch,-w/2,-by,w,h);
+}
 function drawPlayer(){
   const sk=SK[S.skin]||SK[0];
   const g=P(pl.x,0,0),f=P(pl.x,pl.y,0),u=f[2]*.86,air=pl.y>0;
@@ -929,7 +943,7 @@ function drawPlayer(){
   if(state==='run'&&!zipOn)ctx.rotate(clamp((pl.lane*LW-pl.x)*.2,-.22,.22));
   if(pl.sq&&Math.abs(pl.sq)>.02){const q=pl.sq;ctx.scale(1+q*.16,1-q*.16)}
   if(pw.boost>0)ctx.rotate(Math.sin(tAll*20)*.03);
-  figure(ctx,u,phase,sk,{air,slide:pl.slide>0&&!air});
+  figLit(u,sk,{air,slide:pl.slide>0&&!air});
   if(pl.slide>0&&!air&&state==='run'&&Math.random()<.5)burst(g[0]+(Math.random()-.5)*u*.5,g[1],1,'rgba(220,190,140,.6)',u*1.5,false,150,u*.06);
   ctx.restore();
   if(sk.glow)glows.push([f[0],f[1]-1.2*u*(pl.slide>0?.5:1),.9*u,sk.glow,.35+.1*Math.sin(tAll*4)]);
@@ -1080,6 +1094,10 @@ function obstacle(o,z){
   }else if(o.t==='rock'){
     const c=P(o.lane*LW,0,z+.2),s=c[2];ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(c[0],c[1],.42*s,.08*s,0,0,7);ctx.fill();ctx.strokeStyle='rgba(30,22,14,.7)';ctx.lineWidth=Math.max(1,.025*s);ctx.fillStyle='#7b6f60';ctx.beginPath();ctx.moveTo(c[0]-.35*s,c[1]);ctx.lineTo(c[0]-.28*s,c[1]-.22*s);ctx.lineTo(c[0]-.05*s,c[1]-.32*s);ctx.lineTo(c[0]+.25*s,c[1]-.24*s);ctx.lineTo(c[0]+.36*s,c[1]);ctx.closePath();ctx.stroke();ctx.fill();
     ctx.fillStyle='#9a8c7a';ctx.beginPath();ctx.moveTo(c[0]-.28*s,c[1]-.22*s);ctx.lineTo(c[0]-.05*s,c[1]-.32*s);ctx.lineTo(c[0]+.25*s,c[1]-.24*s);ctx.lineTo(c[0],c[1]-.16*s);ctx.fill();
+  }else if(o.t==='high'&&tunnelAt(o.wz)){
+    for(const sd of[-1,1]){const p=P(sd*(PH+.4),1.3,z+.2),ps=p[2];ctx.fillStyle='rgba(20,12,6,.85)';ctx.fillRect(p[0]-.12*ps,p[1]-.3*ps,.24*ps,.6*ps);for(let i=0;i<3;i++){ctx.fillStyle='#111';ctx.beginPath();ctx.arc(p[0],p[1]-.2*ps+i*.2*ps,.05*ps,0,7);ctx.fill()}}
+    for(let i=0;i<5;i++){const t=(tAll*2.2+i*.2+o.wz)%1,sd=i%2?1:-1,xx=sd*(-PH+t*2*PH),yy=1.05+(i%3)*.18,a=P(xx,yy,z+.1+i*.06),b=P(xx-sd*.9,yy,z+.1+i*.06),ps=a[2];ctx.strokeStyle='#5a3a1a';ctx.lineWidth=Math.max(1.5,ps*.05);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.fillStyle='#cfd6da';ctx.beginPath();ctx.moveTo(a[0]+sd*.1*ps,a[1]);ctx.lineTo(a[0],a[1]-.04*ps);ctx.lineTo(a[0],a[1]+.04*ps);ctx.fill();ctx.fillStyle='#d04a3a';ctx.fillRect(Math.min(b[0],b[0]+sd*.12*ps),b[1]-.04*ps,.12*ps,.08*ps)}
+    {const g=P(0,1.3,z);ctx.fillStyle='rgba(255,220,120,.9)';ctx.font=`900 ${Math.max(9,.22*g[2])}px Nunito,sans-serif`;ctx.textAlign='center';if(z<30)ctx.fillText('▼ rutschen',g[0],g[1]+.75*g[2])}
   }else if(o.t==='high'){
     if(full){box(-PH-.25,-PH+.05,0,1.55,z,.4,'#7d6c50','#9a8662','#5c4e38');box(PH-.05,PH+.25,0,1.55,z,.4,'#7d6c50','#9a8662','#5c4e38')}
     else{const t=P(o.lane*LW,1.55,z),u=P(o.lane*LW,4,z);ctx.strokeStyle='#6b5434';ctx.lineWidth=Math.max(1,t[2]*.05);[-.45,.45].forEach(d=>{ctx.beginPath();ctx.moveTo(t[0]+d*t[2],t[1]);ctx.lineTo(u[0]+d*u[2],u[1]);ctx.stroke()})}
@@ -1289,6 +1307,7 @@ function tunnelSeg(z0,z1,w0){
   poly([P(-X,Y,z0),P(X,Y,z0),P(X,Y,z1),P(-X,Y,z1)],cc);
   if(z0<-1){const e=P(0,Y,z0)[1],l=P(-X,0,z0),rr3=P(X,0,z0);ctx.fillStyle=cc;ctx.fillRect(-W,-H,W*3,e+H);ctx.fillStyle=wc2;ctx.fillRect(-W,e-1,l[0]+W,H*2);ctx.fillRect(rr3[0],e-1,W*2,H*2)}
   const a=P(-X,Y,z0),b=P(X,Y,z0);ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=Math.max(1,a[2]*.03);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);for(const x of[-X,X]){const p=P(x,0,z0),q=P(x,Y,z0);ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1])}ctx.stroke();
+  if(!tunnelAt(w0+SL)){const e=P(0,1.6,z1);glows.push([e[0],e[1],2.6*e[2],[255,235,190],.55])}
   if(Math.floor(w0/SL)%4===0)for(const sd of[-1,1]){const t=P(sd*(X-.05),2.2,z0+.8);torch(t[0],t[1],t[2]*.9);const gg=P(sd*(X-.6),0,z0+.8);glows.push([gg[0],gg[1],1.4*gg[2],[255,150,60],.35])}
 }
 function tunnelFace(z){
@@ -1374,7 +1393,7 @@ function draw(){
   if(whip){const e=1-Math.pow(1-whip.t/.4,3);ctx.translate((1-e)*W*.8*(whip.d==='L'?-1:1),0)}
   ctx.translate(BCX,HZ);ctx.rotate(roll);ctx.translate(-BCX,-HZ);
   const sky=ctx.createLinearGradient(0,0,0,HZ);sky.addColorStop(0,rgb(C.s0));sky.addColorStop(.6,rgb(C.s1));sky.addColorStop(1,rgb(C.s2));ctx.fillStyle=sky;ctx.fillRect(-W,-H*.3,W*3,HZ+H*.3+2);
-  const sunX=BCX-curve*9000,sunY=HZ-F0*.14;
+  const sunX=BCX-curve*9000,sunY=HZ-F0*.14;sunXc=sunX;
   if(C.night<1&&deco!=='lava'){const g=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,F0*.6);g.addColorStop(0,`rgba(255,246,214,${1-C.night})`);g.addColorStop(.08,`rgba(255,236,190,${.95*(1-C.night)})`);g.addColorStop(.3,`rgba(255,220,160,${.25*(1-C.night)})`);g.addColorStop(1,'rgba(255,220,160,0)');ctx.fillStyle=g;ctx.fillRect(-W,0,W*3,HZ)}
   const o=-curve*F0*14;
   skyFx(o);
