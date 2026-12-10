@@ -222,6 +222,7 @@ body:not(.playing) #toast{top:auto;bottom:calc(var(--navh) + var(--sb) + 18px)}
     <div class="chips"><span class="pill" id="best1">Rekord 0</span><span class="pill" id="mult1">x1</span></div>
     <div class="chips"><button class="pill qchip" id="dq1">Tagesaufgaben 0/3</button><button class="pill qchip" id="wh1">Glücksrad</button></div>
     <div class="chips"><button class="pill qchip" id="ps1">Tempelpass</button><button class="pill qchip" id="ch1">Truhen</button></div>
+    <div class="chips"><span class="pill" id="wd1" style="letter-spacing:3px;font-weight:900"></span></div>
     <button class="go wide" id="play">Loslaufen</button>
     <p class="tip">Wischen: ← → Spur · ↑ Springen · ↓ Rutschen</p>
   </div>
@@ -668,7 +669,7 @@ function show(id){screen=id;if(window.updHs)setTimeout(updHs);['menu','shop','mi
 function go(id){if(id==='menu')renderMenu();if(id==='pass')renderPass();if(id==='shop')renderShop();if(id==='miss')renderMiss();if(id==='ach')renderAch();if(id==='opts')refreshSoundUI();show(id);const sc=$(id).querySelector('.scroll');if(sc)sc.scrollTop=0}
 function start(){
   initAudio();try{ac&&ac.resume()}catch(e){}
-  objs=[];coinsRun=0;banked=0;tRun=0;vBase=11;v=Math.max(v,9);startDist=dist;nextZ=dist+30;revives=0;gRec=[];gNext=0;gPassed=false;spTier=0;
+  objs=[];coinsRun=0;banked=0;tRun=0;vBase=11;v=Math.max(v,9);startDist=dist;nextZ=dist+30;revives=0;gRec=[];gNext=0;gPassed=false;spTier=0;nextLet=dist+120+Math.random()*100;
   for(const k in pw)pw[k]=0;
   Object.assign(pl,{lane:0,prev:0,y:0,vy:0,slide:0,slideQ:false,turnQ:null,fall:false});
   R={coins:0,dist:0,jumps:0,slides:0,turns:0,pows:0,score:0,smash:0,enemy:0,gems:0};relicT={};rainT=0;hsT=S.inv.head>0?5:0;updHs();bonusPts=0;combo=0;comboT=0;pops=[];hunt=null;nextHunt=dist+1500+Math.random()*500;rush=0;nextRush=dist+350+Math.random()*500;flyC=[];rvPassed={};recFlag=S.st.bestDist<100;recD=S.st.bestDist;R.chests=[];ts=1;zip=null;zipOn=false;nextZip=dist+650+Math.random()*300;storm=false;R.close=0;R.combo=0;if(S.pet===3)setTimeout(()=>{pw.shield=dur('shield')+plv();toast('Funke schützt dich!')},400);
@@ -682,7 +683,7 @@ function countdown(){state='count';cdT=3;show(null);last=performance.now()}
 function resume(){countdown()}
 function dashFx(d){if(state!=='run')return;const g=P(pl.x,pl.y,0);if(pl.y<=0)burst(g[0]+d*g[2]*.2,g[1],5,'rgba(220,190,140,.6)',g[2]*1.6,false,250,g[2]*.07);for(let i=0;i<4;i++)parts.push({x:g[0]+d*g[2]*.3,y:g[1]-g[2]*(.4+i*.3),vx:d*g[2]*3,vy:0,l:0,m:.18,col:[255,255,255],add:true,g:0,sz:g[2]*.05})}
 function meters(){return Math.floor(dist-startDist)}
-let spTier=0,ghost=null,gRec=[],gNext=0,gPassed=false;try{ghost=JSON.parse(localStorage.getItem('tf2g')||'null')}catch(e){ghost=null}
+let nextLet=0,spTier=0,ghost=null,gRec=[],gNext=0,gPassed=false;try{ghost=JSON.parse(localStorage.getItem('tf2g')||'null')}catch(e){ghost=null}
 function ghostRec(){if(tRun>=gNext){gNext+=.5;gRec.push(Math.round((dist-startDist)*10)/10,pl.lane)}}
 function ghostSave(){const m=dist-startDist;if(m>60&&(!ghost||m>ghost.m)){ghost={m,s:gRec.slice(0,4000)};try{localStorage.setItem('tf2g',JSON.stringify(ghost))}catch(e){}}}
 function ghostPos(){if(!ghost||!ghost.s.length)return null;const n=ghost.s.length/2,f=tRun/.5,i=Math.floor(f);if(i>=n-1)return null;const t=f-i,m=ghost.s[i*2]+(ghost.s[i*2+2]-ghost.s[i*2])*t,l=ghost.s[i*2+1]+(ghost.s[i*2+3]-ghost.s[i*2+1])*Math.min(1,t*3);return{m,l}}
@@ -792,6 +793,7 @@ function update(dt){
   if(zip&&dist>zip.b+20)zip=null;
   if(comboT>0){comboT-=dt;if(comboT<=0)combo=0}
   if(pl.sq)pl.sq*=Math.pow(.0005,dt);
+  if(run&&!zipOn&&dist>nextLet&&!tutRun){nextLet=dist+230+Math.random()*180;const w=wordS();if(w.n<6){const l=Math.floor(Math.random()*3)-1;objs.push({t:'letter',lane:l,x:l*LW,wz:dist+FAR-6,y:1.2,ch:'TEMPEL'[w.n]})}}
   if(!hunt&&!zipOn&&dist>nextHunt&&!(junc&&junc.J-dist<60)){hunt={t:18,d:.6};toast('Die Wächter jagen dich! Weich dem Steinhagel aus!');tone(110,55,1,'sawtooth',.15);buzz([80,60,80]);shake=.4}
   if(hunt){hunt.t-=dt;hunt.d-=dt;if(hunt.d<=0&&hunt.t>2){hunt.d=.75+Math.random()*.5;const l=Math.random()<.5?pl.lane:rl();ob('drop',l,dist+v*1.05+9,{T:1.05})}
     if(hunt.t<=0){hunt=null;S.st.hunts++;bonusPts+=300;R.chests.push('silber');pop('+300 Entkommen!','#9fe0a8');toast('Entkommen! Silbertruhe erbeutet');nextHunt=dist+1700+Math.random()*900;if(ac)[392,523,659,784].forEach((q,i)=>tone(q,q,.3,'triangle',.1,ac.currentTime+i*.1))}}
@@ -829,6 +831,8 @@ function update(dt){
         if(combo%25===0){const b=combo>=100?40:combo>=50?15:5;coinsRun+=b;R.coins+=b;pop('Combo '+combo+'! +'+b,'#ffb347');tone(784,1568,.2,'square',.05)}const p=P(o.x,o.y,Math.max(0,o.wz-dist));burst(p[0],p[1],5,[255,220,120],p[2]*2,true,0,p[2]*.06);tone(988+Math.random()*60,1976,.1,'triangle',.07)}
       continue;
     }
+    if(o.t==='letter'){if(!o.got&&Math.abs(z)<.8&&Math.abs(o.x-pl.x)<.9){o.got=1;const w=wordS();w.n=Math.min(6,w.n+1);const p=P(o.x,o.y,Math.max(0,z));burst(p[0],p[1],24,[255,200,90],p[2]*3,true,0,p[2]*.08);tone(880,1760,.25,'triangle',.09);
+        if(w.n>=6){S.gems+=3;star(2);toast('Tageswort TEMPEL komplett! +3 Edelsteine');flash=.3;buzz([30,30,60])}else toast('Buchstabe '+o.ch+'!  '+wordTxt());save()}continue}
     if(o.t==='gem'){if(!o.got&&Math.abs(z)<.7&&Math.abs(o.x-pl.x)<.85){o.got=1;S.gems++;S.st.gems++;R.gems++;save();toast('+1 Edelstein!');tone(1320,2640,.4,'sine',.1);const p=P(o.x,o.y,Math.max(0,z));burst(p[0],p[1],18,[140,230,255],p[2]*3,true,0,p[2]*.07)}continue}
     if(o.t==='pow'){if(!o.got&&Math.abs(z)<.7&&Math.abs(o.x-pl.x)<.85){o.got=1;activate(o.kind);const p=P(o.x,o.y,Math.max(0,z));burst(p[0],p[1],16,[255,240,200],p[2]*3,true,0,p[2]*.07)}continue}
     if(o.t==='relic'){if(!o.got&&Math.abs(z)<.8&&Math.abs(o.x-pl.x)<.9){o.got=1;if(!S.relics.includes(o.idx)){S.relics.push(o.idx);S.st.relics++;star(3)}S.gems+=2;save();toast('Relikt gefunden: '+RELICS[o.idx].n+'! +2 Edelsteine');flash=.3;buzz([30,30,60]);
@@ -1144,6 +1148,12 @@ function drawSpikes(o,z){
     ctx.fillStyle='#9aa3a8';ctx.beginPath();ctx.moveTo(b[0]-.07*s,b[1]);ctx.lineTo(t[0],t[1]);ctx.lineTo(b[0]+.07*s,b[1]);ctx.fill();
     ctx.fillStyle='#d8dfe2';ctx.beginPath();ctx.moveTo(b[0]-.02*s,b[1]);ctx.lineTo(t[0],t[1]);ctx.lineTo(b[0]+.05*s,b[1]);ctx.fill()}
 }
+function letterW(o,z){
+  const c=P(o.x,o.y+Math.sin(tAll*3)*.12,z),s=c[2],r=.42*s;glows.push([c[0],c[1],r*3,[255,190,80],.75]);
+  ctx.save();ctx.translate(c[0],c[1]);ctx.scale(Math.cos(tAll*2.2)*.25+.75,1);
+  const g=ctx.createRadialGradient(-r*.3,-r*.3,r*.1,0,0,r);g.addColorStop(0,'#fff1b0');g.addColorStop(1,'#d08a1a');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();ctx.strokeStyle='#7a4a0a';ctx.lineWidth=r*.1;ctx.stroke();
+  ctx.fillStyle='#5a2e06';ctx.font=`900 ${r*1.15}px Cinzel,serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.ch,0,r*.06);ctx.restore();
+}
 function gem(o,z){
   const c=P(o.x,o.y+Math.sin(tAll*3+1)*.1,z),s=c[2],r=.3*s,w=r*(.55+.45*Math.abs(Math.cos(tAll*2.5)));
   glows.push([c[0],c[1],r*3.2,[120,220,255],.7]);
@@ -1415,7 +1425,7 @@ function draw(){
   for(let k=Math.ceil((dist-2)/3);k<=Math.floor((dist+FAR)/3);k++){const z=k*3-dist+.4;if(z<lim&&!bridgeAt(z+dist))if(!tunnelAt(z+dist)&&!tunnelAt(z+dist+2)&&!tunnelAt(z+dist-1.5))ents.push([z,()=>{bush(-1,z,k);bush(1,z,k+3)}])}
   for(let k=Math.ceil((dist-2)/9);k<=Math.floor((dist+FAR)/9);k++){const z=k*9-dist+4;if(z<lim&&!bridgeAt(z+dist))if(!tunnelAt(z+dist)&&!tunnelAt(z+dist+2)&&!tunnelAt(z+dist-1.5))ents.push([z,()=>{tree(-1,z,k);tree(1,z,k+7)}])}
   if(recD>100){const rz=startDist+recD-dist;if(state!=='menu'&&rz>.5&&rz<FAR)ents.push([rz,()=>recBanner(rz)])}
-  for(const ob of objs){if(ob.t==='gap'||ob.dead)continue;const z=ob.wz-dist;if(z<FAR)ents.push([z,()=>ob.t==='coin'?coin(ob,z):ob.t==='pow'?powOrb(ob,z):ob.t==='gem'?gem(ob,z):ob.t==='relic'?relic(ob,z):ob.t==='chest'?chestW(ob,z):ob.t==='drop'?dropW(ob,z):ob.t==='crag'?cragW(ob,z):ob.t==='axe'?drawAxe(ob,z):ob.t==='spikes'?drawSpikes(ob,z):ob.t==='snake'?snake(ob,z):ob.t==='bat'?bat(ob,z):ob.t==='boulder'?boulder(ob,z):obstacle(ob,z)])}
+  for(const ob of objs){if(ob.t==='gap'||ob.dead)continue;const z=ob.wz-dist;if(z<FAR)ents.push([z,()=>ob.t==='coin'?coin(ob,z):ob.t==='pow'?powOrb(ob,z):ob.t==='gem'?gem(ob,z):ob.t==='letter'?letterW(ob,z):ob.t==='relic'?relic(ob,z):ob.t==='chest'?chestW(ob,z):ob.t==='drop'?dropW(ob,z):ob.t==='crag'?cragW(ob,z):ob.t==='axe'?drawAxe(ob,z):ob.t==='spikes'?drawSpikes(ob,z):ob.t==='snake'?snake(ob,z):ob.t==='bat'?bat(ob,z):ob.t==='boulder'?boulder(ob,z):obstacle(ob,z)])}
   ents.push([.001,drawPlayer]);
   if(state==='run'||state==='dead'){const gp=ghostPos();if(gp){const gz=gp.m-(dist-startDist);if(gz>1.2&&gz<FAR)ents.push([gz,()=>drawGhost(gz,gp.l)])}}
   if(S.pet>=0)ents.push([.4,()=>{const p=P(pl.x+.95,pl.y+2+Math.sin(tAll*3)*.12,.4);petDraw(ctx,p[0],p[1],p[2]*.55,S.pet,tAll);glows.push([p[0],p[1],p[2]*.6,PETS[S.pet].col,.35])}]);
@@ -1473,7 +1483,9 @@ function hud(){
 }
 
 /* ---------- Menüs ---------- */
-function renderMenu(){ensureDQ();badge();$('lv1').textContent=S.lvl;$('lvb1').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';$('wh1').classList.toggle('dot',S.wheel!==dayNo());$('ch1').textContent='Truhen ('+S.chests.length+')';$('ch1').classList.toggle('dot',S.chests.length>0);const pc=passClaimable();$('ps1').textContent='Tempelpass '+Math.min(30,Math.floor(S.pass.stars/5))+'/30';$('ps1').classList.toggle('dot',pc>0);$('bank1').textContent=S.bank;$('gem1').textContent=S.gems;$('best1').textContent='Rekord '+S.best;$('mult1').textContent='Multi x'+S.mult;refreshSoundUI()}
+function wordS(){if(!S.word||S.word.d!==dayNo())S.word={d:dayNo(),n:0};return S.word}
+function wordTxt(){const w=wordS();return 'TEMPEL'.split('').map((c,i)=>i<w.n?c:'·').join(' ')}
+function renderMenu(){{const e=$('wd1');if(e){const w=wordS();e.textContent=w.n>=6?'Tageswort TEMPEL geschafft ✓':'Tageswort: '+wordTxt()}}ensureDQ();badge();$('lv1').textContent=S.lvl;$('lvb1').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';$('wh1').classList.toggle('dot',S.wheel!==dayNo());$('ch1').textContent='Truhen ('+S.chests.length+')';$('ch1').classList.toggle('dot',S.chests.length>0);const pc=passClaimable();$('ps1').textContent='Tempelpass '+Math.min(30,Math.floor(S.pass.stars/5))+'/30';$('ps1').classList.toggle('dot',pc>0);$('bank1').textContent=S.bank;$('gem1').textContent=S.gems;$('best1').textContent='Rekord '+S.best;$('mult1').textContent='Multi x'+S.mult;refreshSoundUI()}
 function renderShop(){
   $('bank2').textContent=S.bank;
   $('upl').innerHTML=UPG.map(u=>{const l=S.up[u.k],max=l>=8,c=UCOST[l];
